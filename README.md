@@ -7,7 +7,7 @@ Robotics Institute, Carnegie Mellon University
 
 ## Overview
 
-Simultaneous Localization and Mapping (SLAM) is a cornerstone of autonomous robotic navigation. Traditional discrete representations (voxel grids, OctoMaps) capture geometry but lack high-fidelity visual detail. 3D Gaussian Splatting (3DGS) offers continuous, photorealistic scene reconstruction but is fragile in geometrically degenerate environments — particularly long, textureless indoor corridors where photometric optimization falls into local minima.
+Simultaneous Localization and Mapping (SLAM) is a cornerstone of autonomous robotic navigation. Traditional discrete representations (voxel grids, OctoMaps) capture geometry but lack high-fidelity visual detail. 3D Gaussian Splatting (3DGS) offers continuous, photorealistic scene reconstruction but is fragile in geometrically degenerate environments - particularly long, textureless indoor corridors where photometric optimization falls into local minima.
 
 This pipeline presents a **hybrid, decoupled SLAM architecture** that combines the strengths of both approaches:
 
@@ -18,7 +18,7 @@ This pipeline presents a **hybrid, decoupled SLAM architecture** that combines t
 
 Native GS-SLAM systems assume alternating tracking and mapping steps provide a good approximation of full SLAM. In corridor environments this assumption breaks: textureless walls and concentrated specular lighting starve the photometric loss of gradient signal. The camera pose optimizer routinely converges to incorrect local minima (e.g., facing a side door instead of down the corridor), causing a runaway failure cascade via the constant-velocity initialization model.
 
-ORB-SLAM3 is immune to this — ORB features work on edges and corners, not photometric gradients. The hybrid architecture exploits this: feature-based tracking provides the unambiguous pose signal that the Gaussian backend needs.
+ORB-SLAM3 is immune to this - ORB features work on edges and corners, not photometric gradients. The hybrid architecture exploits this: feature-based tracking provides the unambiguous pose signal that the Gaussian backend needs.
 
 ### Results on NSH Corridor (CMU, 48 m loop)
 
@@ -35,7 +35,7 @@ ORB-SLAM3 alone achieved a final RMS trajectory error of **0.32 m** over the 48 
 
 ```
 Integrated-Pipeline/
-├── pipeline.py               # Main entry point — orchestrates all steps
+├── pipeline.py               # Main entry point - orchestrates all steps
 ├── data_streamer.py          # Dataset validation + associations file generation
 ├── run_orbslam.py            # ORB-SLAM3 subprocess wrapper + trajectory conversion
 ├── run_splatam.py            # SplaTAM launcher (use_gt_poses=True)
@@ -71,13 +71,13 @@ Pre-recorded ZED 2i RGB-D dataset
   Generate associations.txt (real float timestamps)
            │
            ▼
-  [ORB-SLAM3 — run_orbslam.py]
+  [ORB-SLAM3 - run_orbslam.py]
   Feature extraction, tracking, loop closure
   → CameraTrajectory.txt  (camera-to-world, TUM format)
   → groundtruth.txt       (written to scene directory)
            │
            ▼
-  [SplaTAM — run_splatam.py]
+  [SplaTAM - run_splatam.py]
   use_gt_poses=True: inject ORB-SLAM3 poses directly
   Skip photometric tracking → pure Gaussian map optimization
   → Dense 3D Gaussian map + rendered RGB/depth
@@ -251,7 +251,7 @@ output/run1_20260509_120000/
 ## Limitations and Known Issues
 
 - **Local consistency degradation:** Enforcing ORB-SLAM3 poses as rigid ground truth can cause local Gaussian inconsistency in later trajectory segments where the corridor geometry provides insufficient multi-view overlap for the photometric loss to converge.
-- **External system libraries:** The `rgbd_tum` binary requires system-installed OpenCV 4.2 and Pangolin. These are not bundled — install via the system dependency instructions above.
+- **External system libraries:** The `rgbd_tum` binary requires system-installed OpenCV 4.2 and Pangolin. These are not bundled - install via the system dependency instructions above.
 - **Viewer requirement:** ORB-SLAM3 is compiled with Pangolin viewer enabled. Use `--no-viewer` (requires `xvfb`) for headless environments.
 - **Single-scene per run:** Each `pipeline.py` invocation processes one scene. Run separately for `run1`, `run2`, `corridor_loop`.
 
