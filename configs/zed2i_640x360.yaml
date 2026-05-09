@@ -1,0 +1,11 @@
+dataset_name: 'tum'
+camera_params:
+  image_height: 360
+  image_width: 640
+  fx: 501.1
+  fy: 501.1
+  cx: 320.8
+  cy: 182.0
+  crop_edge: 0
+  png_depth_scale: 1250.0  # ZED 2i actual scale — SplaTAM/configs/data/cmu_custom/run1.yaml has wrong 1000.0
+max_depth: 5.0

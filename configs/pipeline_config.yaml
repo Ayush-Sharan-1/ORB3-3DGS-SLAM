@@ -1,0 +1,21 @@
+integrated_root: "/home/ayush/Git/Slam project/Integrated-Pipeline"
+data_root: "/home/ayush/Git/Slam project/data/cmu_custom"
+
+orbslam:
+  binary: "{integrated_root}/orb_slam3/bin/rgbd_tum"
+  vocabulary: "{integrated_root}/orb_slam3/vocabulary/ORBvoc.txt"
+  settings_yaml: "{integrated_root}/orb_slam3/settings/zed2i.yaml"
+  lib_dir: "{integrated_root}/orb_slam3/lib"
+
+splatam:
+  script: "{integrated_root}/splatam/scripts/splatam.py"
+  package_root: "{integrated_root}/splatam"
+  config: "{integrated_root}/configs/splatam_integrated.py"
+  data_cfg: "{integrated_root}/configs/zed2i_640x360.yaml"
+
+data:
+  basedir: "{data_root}"
+  scene: "run1"  # default; overridden by --scene CLI arg
+
+output:
+  base_dir: "{integrated_root}/output"
